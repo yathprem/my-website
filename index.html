@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yath Prem, MD — Clinical Product Leader</title>
+  <meta name="description" content="Yath Prem, MD — clinical product leader, AI consultant, and career coach helping doctors and scientists break into tech." />
+  <meta name="author" content="Yath Prem" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yath Prem, MD — Clinical Product Leader" />
+  <meta property="og:description" content="Clinical product leader, AI consultant, and career coach helping doctors and scientists break into tech." />
+  <meta property="og:image" content="/images/hero.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yath Prem, MD — Clinical Product Leader" />
+  <meta name="twitter:description" content="Clinical product leader, AI consultant, and career coach." />
+  <meta name="twitter:image" content="/images/hero.jpeg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a1a2e;
+      --ink-soft: #3d3d5c;
+      --ink-mute: #7c7c9a;
+      --bg: #f8f7f4;
+      --bg2: #f1efe9;
+      --line: #e3e0d8;
+      --teal: #2a7d6f;
+      --teal-light: #e8f4f1;
+      --teal-mid: #9dcfc7;
+      --gold: #c9963a;
+      --serif: 'Playfair Display', serif;
+      --sans: 'Sora', sans-serif;
+      --nav-h: 70px;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+      background: rgba(248,247,244,0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px; z-index: 200; transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(26,26,46,0.07); }
+    .nav-logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; color: var(--ink); text-decoration: none; letter-spacing: 0.01em; }
+    .nav-logo span { color: var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); text-decoration: none; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1.5px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-pill { background: var(--teal) !important; color: #fff !important; padding: 8px 18px; border-radius: 40px; font-size: 0.78rem !important; letter-spacing: 0.08em !important; transition: background 0.2s, transform 0.15s !important; }
+    .nav-pill::after { display: none !important; }
+    .nav-pill:hover { background: var(--ink) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: 0.3s; }
+
+    /* ─── PAGES ─── */
+    .page { display: none; padding-top: var(--nav-h); min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ─── ANIMATIONS ─── */
+    .fade { opacity: 0; transform: translateY(24px); animation: fadeUp 0.65s ease forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.16s; } .d3 { animation-delay: 0.26s; } .d4 { animation-delay: 0.36s; }
+
+    /* ─── HOME HERO ─── */
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+      padding: 40px 80px; max-width: 1320px; margin: 0 auto;
+    }
+    .hero-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4.2vw, 4rem); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 24px; }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero-sub { font-size: 1.05rem; font-weight: 300; color: var(--ink-soft); max-width: 460px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 28px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.2s; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--teal); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    .hero-visual { display: flex; justify-content: flex-end; align-items: center; position: relative; }
+    .hero-photo-frame {
+      width: 420px; height: 500px; border-radius: 200px 200px 100px 100px;
+      overflow: hidden; position: relative; background: var(--line);
+    }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; }
+    .hero-tag {
+      position: absolute; bottom: 48px; left: -28px;
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px 22px;
+      box-shadow: 0 8px 36px rgba(26,26,46,0.1);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-tag-icon { width: 44px; height: 44px; background: transparent; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; overflow: hidden; }
+    .hero-tag-text { font-size: 0.78rem; color: var(--ink-mute); line-height: 1.4; }
+    .hero-tag-text strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+    .hero-badge {
+      position: absolute; top: 32px; right: -16px;
+      background: var(--teal); color: #fff;
+      border-radius: 12px; padding: 16px 18px; text-align: center;
+      box-shadow: 0 6px 24px rgba(42,125,111,0.3);
+      font-size: 0.75rem; font-weight: 500; line-height: 1.3;
+    }
+    .hero-badge strong { display: block; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
+
+    /* ─── MARQUEE STRIP ─── */
+    .marquee-strip { background: var(--ink); padding: 12px 0; overflow: hidden; }
+    .marquee-inner { display: flex; gap: 40px; animation: marquee 22s linear infinite; white-space: nowrap; }
+    .marquee-inner span { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); flex-shrink: 0; }
+    .marquee-inner span.dot { color: var(--teal-mid); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SECTION UTILS ─── */
+    .section { padding: 80px; max-width: 1320px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; line-height: 1.2; color: var(--ink); margin-bottom: 20px; }
+    .section-title em { font-style: italic; color: var(--teal); }
+    .section-title-wide { max-width: 720px; }
+    .section-body { font-size: 1rem; font-weight: 300; color: var(--ink-soft); max-width: 600px; line-height: 1.85; }
+    .divider { height: 1px; background: var(--line); margin: 0 80px; }
+
+    /* ─── HOME CARDS ─── */
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 80px 80px; max-width: 1320px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 36px 30px; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,26,46,0.07); }
+    .card-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 20px; }
+    .card h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--ink); margin-bottom: 10px; }
+    .card p { font-size: 0.9rem; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin-bottom: 22px; }
+    .card-link { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+    .card-link:hover { gap: 10px; }
+
+    /* ─── CTA BAND ─── */
+    .cta-band { background: var(--ink); margin: 0 80px 80px; border-radius: 20px; padding: 56px 72px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .cta-band h2 { font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 400; color: #fff; line-height: 1.25; }
+    .cta-band h2 em { font-style: italic; color: var(--teal-mid); }
+    .btn-invert { background: #fff; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+    .btn-invert:hover { background: var(--teal-light); color: var(--teal); }
+
+    /* ─── ABOUT ─── */
+    .about-hero { padding: 72px 80px 0; max-width: 1320px; margin: 0 auto; }
+    .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 72px; padding: 48px 80px 80px; max-width: 1320px; margin: 0 auto; }
+    .about-sidebar { position: sticky; top: calc(var(--nav-h) + 32px); }
+    .about-photo { width: 100%; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; background: var(--line); margin-bottom: 28px; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; }
+    .about-meta { display: flex; flex-direction: column; gap: 16px; }
+    .about-meta-item { border-top: 1px solid var(--line); padding-top: 16px; }
+    .about-meta-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 4px; }
+    .about-meta-val { font-family: var(--serif); font-size: 1rem; color: var(--ink); }
+    .about-meta-val a { color: var(--teal); text-decoration: none; }
+    .about-meta-val a:hover { text-decoration: underline; }
+    .about-content p { font-size: 1.02rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 22px; line-height: 1.88; }
+    .about-content h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ink); margin: 36px 0 16px; }
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .value-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+    .value-card h4 { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--ink); margin-bottom: 6px; }
+    .value-card p { font-size: 0.85rem; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin: 0; }
+    .toolkit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 20px; }
+    .toolkit-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .toolkit-item:nth-child(odd) { padding-right: 24px; }
+    .toolkit-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .toolkit-val { font-size: 0.88rem; font-weight: 300; color: var(--ink-soft); line-height: 1.5; }
+    .social-links { display: flex; gap: 12px; margin-top: 16px; }
+    .social-link { width: 36px; height: 36px; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 0.9rem; transition: background 0.2s, border-color 0.2s; }
+    .social-link:hover { background: var(--teal-light); border-color: var(--teal); }
+
+    /* ─── SERVICE PAGES ─── */
+    .service-hero { padding: 72px 80px 0; max-width: 1320px; margin: 0 auto; }
+    .service-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 56px 80px 0; max-width: 1320px; margin: 0 auto; }
+    .process-section { padding: 64px 80px; max-width: 1320px; margin: 0 auto; }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 44px; }
+    .step { position: relative; padding-top: 44px; }
+    .step::before { content: ''; position: absolute; top: 18px; left: 0; right: 0; height: 1px; background: var(--line); }
+    .step:first-child::before { left: 0; }
+    .step-num { position: absolute; top: 9px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 600; color: #fff; }
+    .step h4 { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+    .step p { font-size: 0.87rem; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .tag { background: var(--teal-light); color: var(--teal); font-size: 0.78rem; font-weight: 500; padding: 5px 12px; border-radius: 30px; letter-spacing: 0.03em; }
+
+    /* ─── TESTIMONIALS / SOCIAL PROOF ─── */
+    .proof-band { background: var(--bg2); padding: 60px 80px; margin-bottom: 0; }
+    .proof-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .proof-stat { text-align: center; }
+    .proof-stat .num { font-family: var(--serif); font-size: 3rem; font-weight: 400; color: var(--teal); line-height: 1; margin-bottom: 8px; }
+    .proof-stat .label { font-size: 0.85rem; font-weight: 300; color: var(--ink-soft); }
+
+    /* ─── GUIDE PAGE ─── */
+    .guide-hero { padding: 80px 80px 0; max-width: 1320px; margin: 0 auto; }
+    .guide-hero-inner { display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: start; }
+    .guide-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .guide-hero h1 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.6rem); font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 24px; }
+    .guide-hero h1 em { font-style: italic; color: var(--teal); }
+    .guide-hero-body { font-size: 1.05rem; font-weight: 300; color: var(--ink-soft); line-height: 1.85; margin-bottom: 32px; }
+    .guide-buy-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px; position: sticky; top: calc(var(--nav-h) + 24px); box-shadow: 0 8px 48px rgba(26,26,46,0.07); }
+    .guide-price { font-family: var(--serif); font-size: 3.2rem; font-weight: 400; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+    .guide-price-note { font-size: 0.8rem; font-weight: 300; color: var(--ink-mute); margin-bottom: 24px; }
+    .guide-buy-btn { display: block; width: 100%; text-align: center; padding: 16px 28px; background: var(--teal); color: #fff; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 10px; transition: background 0.2s, transform 0.15s; margin-bottom: 14px; }
+    .guide-buy-btn:hover { background: var(--ink); transform: translateY(-1px); }
+    .guide-buy-secondary { display: block; text-align: center; font-size: 0.78rem; color: var(--ink-mute); text-decoration: none; margin-bottom: 24px; }
+    .guide-buy-secondary:hover { color: var(--teal); }
+    .guide-includes { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .guide-include-item { display: flex; align-items: center; gap: 10px; font-size: 0.83rem; font-weight: 300; color: var(--ink-soft); }
+    .guide-include-item::before { content: '✓'; font-weight: 700; color: var(--teal); flex-shrink: 0; }
+    .guide-guarantee { font-size: 0.75rem; color: var(--ink-mute); text-align: center; margin-top: 18px; line-height: 1.5; }
+
+    .guide-contents { padding: 72px 80px; max-width: 1320px; margin: 0 auto; }
+    .guide-chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 44px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .guide-chapter { padding: 24px 28px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); display: flex; gap: 18px; align-items: flex-start; transition: background 0.2s; }
+    .guide-chapter:hover { background: var(--bg2); }
+    .guide-chapter:nth-child(even) { border-right: none; }
+    .guide-chapter:nth-last-child(1), .guide-chapter:nth-last-child(2) { border-bottom: none; }
+    .guide-chapter-num { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: var(--teal); line-height: 1; flex-shrink: 0; min-width: 32px; }
+    .guide-chapter h4 { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--ink); margin-bottom: 4px; }
+    .guide-chapter p { font-size: 0.82rem; font-weight: 300; color: var(--ink-soft); line-height: 1.6; }
+
+    .guide-for { background: var(--bg2); padding: 72px 80px; }
+    .guide-for-inner { max-width: 1320px; margin: 0 auto; }
+    .guide-for-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+    .guide-for-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+    .guide-for-card h4 { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 10px; }
+    .guide-for-card p { font-size: 0.87rem; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
+
+    .guide-author { padding: 72px 80px; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 200px 1fr; gap: 60px; align-items: center; }
+    .guide-author-photo { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; background: var(--line); }
+    .guide-author-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; }
+    .guide-author-text h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--ink); margin-bottom: 14px; }
+    .guide-author-text p { font-size: 0.95rem; font-weight: 300; color: var(--ink-soft); line-height: 1.85; }
+
+    .guide-tier { border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+    .guide-tier--featured { border-color: var(--teal); background: var(--teal-light); position: relative; }
+    .guide-tier-badge { position: absolute; top: -11px; left: 20px; background: var(--teal); color: #fff; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+    .guide-tier-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 6px; }
+    .guide-tier-price { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+    .guide-tier-desc { font-size: 0.78rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.5; }
+    .guide-tier-btn { display: block; width: 100%; text-align: center; padding: 12px 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 8px; transition: background 0.2s, transform 0.15s; }
+    .guide-tier-btn--primary { background: var(--teal); color: #fff; }
+    .guide-tier-btn--primary:hover { background: var(--ink); transform: translateY(-1px); }
+    .guide-tier-btn--outline { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+    .guide-tier-btn--outline:hover { background: var(--teal); color: #fff; transform: translateY(-1px); }
+
+    .guide-cta { background: var(--ink); padding: 80px; text-align: center; }
+    .guide-cta h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 400; color: #fff; margin-bottom: 12px; }
+    .guide-cta h2 em { font-style: italic; color: var(--teal-mid); }
+    .guide-cta > p { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.6); margin-bottom: 48px; }
+    .guide-cta-tiers { display: grid; grid-template-columns: 1fr 1.8fr; gap: 20px; max-width: 860px; margin: 0 auto; text-align: left; align-items: center; }
+    .guide-cta-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; position: relative; }
+    .guide-cta-card--featured { background: #fff; border-color: #fff; padding: 36px; }
+    .guide-cta-card-badge { position: absolute; top: -12px; left: 24px; background: var(--teal); color: #fff; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
+    .guide-cta-card-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+    .guide-cta-card--featured .guide-cta-card-label { color: var(--ink-mute); }
+    .guide-cta-card-price { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: #fff; line-height: 1; margin-bottom: 8px; }
+    .guide-cta-card--featured .guide-cta-card-price { color: var(--ink); font-size: 2.8rem; }
+    .guide-cta-card-desc { font-size: 0.83rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 24px; }
+    .guide-cta-card--featured .guide-cta-card-desc { color: var(--ink-soft); }
+    .guide-cta-card-btn { display: block; text-align: center; padding: 14px 20px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 9px; transition: all 0.2s; }
+    .guide-cta-card-btn--white { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .guide-cta-card-btn--white:hover { background: rgba(255,255,255,0.2); }
+    .guide-cta-card-btn--teal { background: var(--teal); color: #fff; }
+    .guide-cta-card-btn--teal:hover { background: var(--ink); transform: translateY(-1px); }
+    .guide-cta-card .guide-includes { border-top: 1px solid rgba(255,255,255,0.12); margin-bottom: 24px; }
+    .guide-cta-card .guide-include-item { color: rgba(255,255,255,0.65); }
+    .guide-cta-card--featured .guide-includes { border-top-color: var(--line); }
+    .guide-cta-card--featured .guide-include-item { color: var(--ink-soft); }
+    .guide-cta-card-divider { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin: 14px 0 10px; }
+    .guide-cta-card--featured .guide-cta-card-divider { color: var(--ink-mute); }
+
+    @media (max-width: 960px) {
+      .guide-hero { padding: 48px 24px 0; }
+      .guide-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .guide-buy-card { position: static; }
+      .guide-contents { padding: 48px 24px; }
+      .guide-chapters { grid-template-columns: 1fr; }
+      .guide-chapter { border-right: none !important; }
+      .guide-chapter:nth-last-child(1) { border-bottom: none; }
+      .guide-chapter:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+      .guide-for { padding: 48px 24px; }
+      .guide-for-grid { grid-template-columns: 1fr; }
+      .guide-author { padding: 48px 24px; grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .guide-author-photo { margin: 0 auto; }
+      .guide-cta { padding: 56px 24px; }
+      .guide-cta-tiers { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FOOTER ─── */
+    footer { border-top: 1px solid var(--line); padding: 36px 80px; display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; color: var(--ink-mute); }
+    footer a { color: var(--ink-mute); text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+    .footer-links { display: flex; gap: 24px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: var(--nav-h); left: 0; right: 0; background: var(--bg); padding: 28px 24px; border-bottom: 1px solid var(--line); gap: 24px; z-index: 199; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; padding: 40px 24px 60px; min-height: auto; }
+      .hero-visual { display: none; }
+      .section, .about-hero, .service-hero, .process-section, .proof-band { padding: 48px 24px; }
+      .divider { margin: 0 24px; }
+      .cards-grid { grid-template-columns: 1fr; padding: 0 24px 48px; }
+      .cta-band { margin: 0 24px 48px; padding: 36px 28px; flex-direction: column; text-align: center; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; padding: 40px 24px; }
+      .about-sidebar { position: static; }
+      .values-grid, .toolkit-list { grid-template-columns: 1fr; }
+      .service-cards { grid-template-columns: 1fr; padding: 40px 24px 0; }
+      .process-steps { grid-template-columns: 1fr; }
+      .proof-inner { grid-template-columns: 1fr; gap: 24px; }
+      .hero h1 { font-size: clamp(2.2rem, 7vw, 2.8rem); }
+      .section-title-wide { max-width: 100%; }
+      footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#" onclick="showPage('home');return false;">Yath Prem<span>, MD</span></a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks" aria-expanded="false">
+      <li><a href="#" onclick="showPage('home');return false;" data-page="home" class="active">Home</a></li>
+      <li><a href="#" onclick="showPage('about');return false;" data-page="about">About</a></li>
+      <li><a href="#" onclick="showPage('coaching');return false;" data-page="coaching">Coaching</a></li>
+      <li><a href="#" onclick="showPage('consulting');return false;" data-page="consulting">Consulting</a></li>
+      <li><a href="#" onclick="showPage('guide');return false;" data-page="guide">Guide</a></li>
+      <li><a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer" class="nav-pill">Newsletter →</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ HOME ═══ -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow fade">Medical Doctor · Clinical Product Expert</p>
+        <h1 class="fade d1">Building health tech that <em>actually</em> works.</h1>
+        <p class="hero-sub fade d2">I'm Yath, a Ex-NHS Medical Doctor working at the intersection of clinical medicine, AI, and health tech. I help build safer, smarter products at global scale.</p>
+        <div class="hero-actions fade d3">
+          <a href="#" class="btn btn-primary" onclick="showPage('about');return false;">About Me</a>
+          <a href="mailto:yathprem@gmail.com" class="btn btn-outline">Let's Talk</a>
+        </div>
+      </div>
+      <div class="hero-visual fade d2">
+        <div class="hero-photo-frame">
+          <img src="images/hero.jpeg" alt="Yath Prem, MD — Clinical Product Leader" />
+        </div>
+        <div class="hero-tag">
+          <div class="hero-tag-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" baseProfile="basic"><path fill="#ff80ab" d="M13.083,42h21.834C38.829,42,42,38.829,42,34.917V13.083C42,9.171,38.829,6,34.917,6H13.083 C9.171,6,6,9.171,6,13.083v21.834C6,38.829,9.171,42,13.083,42z"/><path fill="#fff" d="M18.43,32.24c0,0,0,0.01,0,0.02c0.01,0,0.01,0,0.01,0C18.44,32.25,18.43,32.25,18.43,32.24z"/><path fill="#fff" d="M35.805,21.99c0,2.32-0.67,4.52-1.89,6.28c-0.27,0.41-2.1,2.48-5.96,3.37 c-0.96,0.22-1.9,0.3-2.76,0.31C26.175,32.31,28.47,32.12,30,32c-1.16,1.35-3.965,2.92-7.045,2.92c-1.52,0-2.92-0.27-3.99-0.72 l-0.12,1.95c0,0-0.233-2.224-4.36-2.22c0,0,7.9-1.986,10.629-7.021c-3.33,4.718-11.238,6.206-13.759,6.541 c1.472-0.373,3.25-1.51,3.19-3.48c-0.02-0.73-0.23-1.41-0.63-1.97h-0.01c-0.1-0.16-0.23-0.31-0.37-0.45 c0.19,0.08,0.38,0.17,0.57,0.29l0.02,0.01c0.7,0.42,1.33,1.05,1.81,1.84c-0.13-0.71-0.13-1.44-0.2-2.2 c-0.33-3.71,2.62-7.26,2.71-7.36c0,0-0.35,3.31,0.94,5.27c-0.62-2.02-0.49-4.19,0.12-6.22c0.91-3.04,3.07-7.43,7.84-7.15 c1.55,0.09,3.06,0.49,4.36,1.41l0.04,0.03c0.65,0.47,1.24,1.03,1.75,1.66C34.985,16.98,35.805,19.42,35.805,21.99z"/></svg></div>
+          <div class="hero-tag-text"><strong>Flo Health</strong>Medical Advisor, AI &amp; Clinical Product</div>
+        </div>
+        <div class="hero-badge">
+          <strong>6+</strong>
+          Years in<br>Health Tech
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        <span>Clinical AI</span><span class="dot">◆</span>
+        <span>Flo Health</span><span class="dot">◆</span>
+        <span>GMC Registered</span><span class="dot">◆</span>
+        <span>Clinical Safety Officer</span><span class="dot">◆</span>
+        <span>LLM Evaluation</span><span class="dot">◆</span>
+        <span>100K+ Newsletter Reads</span><span class="dot">◆</span>
+        <span>UCL Medicine</span><span class="dot">◆</span>
+        <span>Responsible AI</span><span class="dot">◆</span>
+        <span>Doccla</span><span class="dot">◆</span>
+        <span>Product Development</span><span class="dot">◆</span>
+        <!-- duplicate for seamless loop -->
+        <span>Clinical AI</span><span class="dot">◆</span>
+        <span>Flo Health</span><span class="dot">◆</span>
+        <span>GMC Registered</span><span class="dot">◆</span>
+        <span>Clinical Safety Officer</span><span class="dot">◆</span>
+        <span>LLM Evaluation</span><span class="dot">◆</span>
+        <span>100K+ Newsletter Reads</span><span class="dot">◆</span>
+        <span>UCL Medicine</span><span class="dot">◆</span>
+        <span>Responsible AI</span><span class="dot">◆</span>
+        <span>Doccla</span><span class="dot">◆</span>
+        <span>Product Development</span><span class="dot">◆</span>
+      </div>
+    </div>
+
+    <!-- Proof stats -->
+    <div class="proof-band">
+      <div class="proof-inner">
+        <div class="proof-stat"><div class="num">6+</div><div class="label">Years in health-tech across AI, clinical safety, and product development</div></div>
+        <div class="proof-stat"><div class="num">100K+</div><div class="label">Reads on <em>Life Unlocked</em>, my weekly newsletter with 40%+ open rate</div></div>
+        <div class="proof-stat"><div class="num">25K+</div><div class="label">Engaged followers across social media receiving health-tech insights</div></div>
+      </div>
+    </div>
+
+    <!-- Work with me cards -->
+    <div class="section">
+      <p class="section-label">Work With Me</p>
+      <h2 class="section-title">Two ways to <em>work together</em></h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card fade">
+        <div class="card-icon">🧭</div>
+        <h3>Coaching</h3>
+        <p>I help burnt-out NHS doctors pivot confidently into health-tech roles through CV and LinkedIn reviews, strategy sessions, interview prep, and ongoing coaching until you land your first role.</p>
+        <a href="#" class="card-link" onclick="showPage('coaching');return false;">Start coaching →</a>
+      </div>
+      <div class="card fade d1">
+        <div class="card-icon">⚡</div>
+        <h3>Consulting</h3>
+        <p>If you're building in the consumer health-tech or longevity space and need clinical product advise or strategy, from safety frameworks to AI validation, I can help you understand what matters most. I work with early-stage startups.</p>
+        <a href="#" class="card-link" onclick="showPage('consulting');return false;">Get consulting →</a>
+      </div>
+      <div class="card fade d2">
+        <div class="card-icon">✉️</div>
+        <h3>Life Unlocked</h3>
+        <p>Free weekly insights on careers, health, and lifestyle design. Join 100K+ reads from clinicians and health-tech folk navigating purposeful, flexible lives.</p>
+        <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer" class="card-link">Subscribe →</a>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2>Got something <em>interesting</em> in mind?</h2>
+      <a href="mailto:yathprem@gmail.com" class="btn btn-invert btn">Say hello</a>
+    </div>
+
+    <footer>
+      <span>© 2026 Yath Prem. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yathprem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/yathprem/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a>
+        <a href="mailto:yathprem@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <div id="page-about" class="page">
+    <div class="about-hero">
+      <p class="section-label">About Me</p>
+      <h1 class="section-title section-title-wide">Doctor. Builder. <em>Curious human.</em></h1>
+    </div>
+    <div class="about-grid">
+      <div class="about-sidebar">
+        <div class="about-photo">
+          <img src="images/about.jpeg" alt="Portrait of Yath Prem, MD" />
+        </div>
+        <div class="about-meta">
+          <div class="about-meta-item">
+            <div class="about-meta-label">Based in</div>
+            <div class="about-meta-val">Surrey, UK</div>
+          </div>
+          <div class="about-meta-item">
+            <div class="about-meta-label">Current Role</div>
+            <div class="about-meta-val">Medical Advisor, AI &amp; Clinical Product @ Flo Health</div>
+          </div>
+          <div class="about-meta-item">
+            <div class="about-meta-label">Connect</div>
+            <div class="about-meta-val"><a href="mailto:yathprem@gmail.com">yathprem@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/yathprem/" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">in</a>
+          <a href="https://www.instagram.com/yathprem" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram">ig</a>
+          <a href="https://www.youtube.com/@yathprem" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube">yt</a>
+          <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer" class="social-link" title="Newsletter">✉</a>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p>Hi, I'm Yath, a GMC-registered doctor and Clinical Product Leader working at the intersection of medicine, AI, and health technology. I currently lead clinical product and AI work at <strong>Flo Health</strong>, one of the world's largest women's health apps.</p>
+        <p>I have a UCL medical degree and a BSc in Neuroscience, and over 6 years working across digital health products, clinical risk and safety, LLM evaluation, and medical content — while staying rooted in my mission to improve lives at scale.</p>
+        <p>I'm especially energised by roles that sit at the intersection of <strong>clinical expertise, patient safety, healthcare technology, and digital innovation</strong>. I bring sharp clinical insight and a calm, systems-thinking mindset to everything I do — from hospital wards to algorithmic edge cases.</p>
+
+        <h3>My Philosophy</h3>
+        <p>I believe healthcare shouldn't start with illness — it should start with wellness. Great medical content, intelligent AI, and human-centred design can empower people to live better, healthier lives. I'm here to build bridges that make healthcare more proactive, personalised, and preventative.</p>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <h4>Mission-Driven</h4>
+            <p>I work on things that genuinely improve health outcomes — not just impressive demos.</p>
+          </div>
+          <div class="value-card">
+            <h4>Clinical Rigour</h4>
+            <p>Safety and accuracy aren't box-ticking exercises. They're the product.</p>
+          </div>
+          <div class="value-card">
+            <h4>Honest Clarity</h4>
+            <p>I tell people what they need to hear, with care and without sugarcoating.</p>
+          </div>
+          <div class="value-card">
+            <h4>Curious Builder</h4>
+            <p>From GPT automations to weekly essays — I build things to understand things.</p>
+          </div>
+        </div>
+
+        <h3>Toolkit &amp; Qualifications</h3>
+        <div class="toolkit-list">
+          <div class="toolkit-item">
+            <div class="toolkit-label">Qualifications</div>
+            <div class="toolkit-val">MBBS, BSc Neuroscience (UCL) · Clinical Safety Officer (NHS England) · HealthTech &amp; Innovation Fellowship</div>
+          </div>
+          <div class="toolkit-item">
+            <div class="toolkit-label">Regulatory</div>
+            <div class="toolkit-val">EU MDR · DTAC · MHRA · UKCA · IEC 62304 · ISO 13485 · GDPR · WCAG</div>
+          </div>
+          <div class="toolkit-item">
+            <div class="toolkit-label">AI &amp; Clinical</div>
+            <div class="toolkit-val">Prompt engineering · RAG systems · LLM evaluation · Clinical validation · SaMD · AIaMD</div>
+          </div>
+          <div class="toolkit-item">
+            <div class="toolkit-label">Tools</div>
+            <div class="toolkit-val">Figma · Jira · Confluence · Miro · Mixpanel · Looker Studio · Databricks · SuperAnnotate</div>
+          </div>
+        </div>
+
+        <h3>Outside of Work</h3>
+        <p>I create content around careers, health, and lifestyle design. My newsletter <em>Life Unlocked</em> has hit 100,000+ reads with a 40%+ weekly open rate, and my content has grown to 9,000+ followers across platforms. I'm also a leading voice for burnt-out NHS doctors thinking about health-tech pivots.</p>
+        <p>When I'm not working or writing, you'll find me on long walks with a podcast, playing tennis, failing at golf, at the gym — or deep in conversation with ChatGPT voice. I live in London with my wife and our cavapoo, Raffie. 🐾</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 Yath Prem. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yathprem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/yathprem/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a>
+        <a href="mailto:yathprem@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══ COACHING ═══ -->
+  <div id="page-coaching" class="page">
+    <div class="service-hero">
+      <p class="section-label">Coaching</p>
+      <h1 class="section-title section-title-wide">From the NHS to <em>health-tech.</em> I've done it.</h1>
+      <p class="section-body">I know exactly what it's like to be a burnt-out junior doctor eyeing a different path. I've walked it. Now I help other clinicians pivot with confidence — into roles that are meaningful, well-paid, and kind to your mental health.</p>
+      <div class="tag-row">
+        <span class="tag">CV Reviews</span>
+        <span class="tag">Strategy Sessions</span>
+        <span class="tag">Interview Prep</span>
+        <span class="tag">Role Transition</span>
+        <span class="tag">First 90 Days</span>
+        <span class="tag">Health-Tech Careers</span>
+      </div>
+    </div>
+
+    <div class="service-cards">
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h3>CV &amp; LinkedIn Review</h3>
+        <p>A thorough audit of your CV and LinkedIn to translate your clinical experience into language that health-tech hiring managers actually want to see. With clear, specific edits.</p>
+        <a href="mailto:yathprem@gmail.com?subject=CV Review" class="card-link">Get in touch →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Career Strategy Session</h3>
+        <p>A focused 1:1 where we map your skills, clarify your target role, and build a concrete action plan. Whether you're just curious or ready to move, we'll figure out your next move together.</p>
+        <a href="mailto:yathprem@gmail.com?subject=Strategy Session" class="card-link">Book a session →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Ongoing Coaching</h3>
+        <p>For those who've landed their first role and want to thrive — not just survive. We work through the transition, the imposter syndrome, and building real credibility fast.</p>
+        <a href="mailto:yathprem@gmail.com?subject=Ongoing Coaching" class="card-link">Let's talk →</a>
+      </div>
+    </div>
+
+    <div class="process-section">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-title">The <em>process</em></h2>
+      <div class="process-steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h4>Intro Call</h4>
+          <p>We talk through where you are, what you're looking for, and whether I'm the right person to help.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h4>Understand Your Story</h4>
+          <p>We dig into your clinical background, transferable skills, and what health-tech roles genuinely excite you.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h4>Build Your Positioning</h4>
+          <p>CV, LinkedIn, narrative — we craft the version of you that health-tech companies want to hire.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <h4>Land &amp; Thrive</h4>
+          <p>Interview prep, offer negotiation, and (if needed) ongoing support once you're in the role.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2>Ready to make the <em>move?</em></h2>
+      <a href="mailto:yathprem@gmail.com?subject=Coaching Enquiry" class="btn btn-invert btn">Reach out</a>
+    </div>
+
+    <footer>
+      <span>© 2026 Yath Prem. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yathprem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/yathprem/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a>
+        <a href="mailto:yathprem@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══ CONSULTING ═══ -->
+  <div id="page-consulting" class="page">
+    <div class="service-hero">
+      <p class="section-label">Consulting</p>
+      <h1 class="section-title section-title-wide">Clinical product depth for <em>health-tech teams.</em></h1>
+      <p class="section-body">If you're building in health-tech or longevity and need someone who can build killer clinical product features, own medical content, or navigate the regulatory complexity of AI — let's work together.</p>
+      <div class="tag-row">
+        <span class="tag">Clinical AI Validation</span>
+        <span class="tag">Safety Frameworks</span>
+        <span class="tag">Medical Content</span>
+        <span class="tag">LLM Evaluation</span>
+        <span class="tag">Regulatory Strategy</span>
+        <span class="tag">Clinical Product</span>
+      </div>
+    </div>
+
+    <div class="service-cards">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Clinical AI &amp; LLM Work</h3>
+        <p>Prompt optimisation, clinical validation, safety framework design, and live performance auditing for AI health features — the full lifecycle from build to launch.</p>
+        <a href="mailto:yathprem@gmail.com?subject=AI Consulting" class="card-link">Get in touch →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Clinical Safety &amp; Regulatory</h3>
+        <p>Clinical risk management, DCB0129 compliance, incident triage, and regulatory navigation across EU MDR, MHRA, UKCA, and DTAC. As a qualified CSO, I've done this at scale.</p>
+        <a href="mailto:yathprem@gmail.com?subject=Safety Consulting" class="card-link">Let's talk →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📝</div>
+        <h3>Medical Content &amp; Strategy</h3>
+        <p>Patient-facing copy, clinical content strategy, in-app messaging, and health information architecture — all built with accuracy, safety, and usability in mind.</p>
+        <a href="mailto:yathprem@gmail.com?subject=Content Consulting" class="card-link">Find out more →</a>
+      </div>
+    </div>
+
+    <div class="process-section">
+      <p class="section-label">Previous Work</p>
+      <h2 class="section-title">What I've <em>shipped</em></h2>
+      <div class="process-steps">
+        <div class="step">
+          <span class="step-num">✓</span>
+          <h4>AskFlo AI</h4>
+          <p>Clinical validation of Flo's user-facing AI health assistant — thousands of Q&amp;A pairs, live auditing, and external validation partner management.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">✓</span>
+          <h4>Internal AI Agent</h4>
+          <p>Designed and deployed an LLM-powered medical knowledge agent at Flo, boosting weekly advisor usage from 16% to 48%.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">✓</span>
+          <h4>Doccla Patient AI</h4>
+          <p>Led clinical direction, usability testing, and medical validation of Doccla's first AI patient-facing LLM feature.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">✓</span>
+          <h4>NHS ICB Deployments</h4>
+          <p>Implemented remote monitoring programmes covering 2M+ patients across two large ICBs — the fastest implementation in Doccla's history.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2>Building something <em>in health-tech?</em></h2>
+      <a href="mailto:yathprem@gmail.com?subject=Consulting Enquiry" class="btn btn-invert btn">Start a conversation</a>
+    </div>
+
+    <footer>
+      <span>© 2026 Yath Prem. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yathprem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/yathprem/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a>
+        <a href="mailto:yathprem@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══ HEALTHTECH GUIDE ═══ -->
+  <div id="page-guide" class="page">
+
+    <!-- Hero + sticky buy card -->
+    <div class="guide-hero">
+      <div class="guide-hero-inner">
+
+        <div class="guide-hero-text">
+          <p class="guide-eyebrow">New Release · The Doctor's Playbook</p>
+          <h1>The A–Z Guide to Breaking Into <em>Health-Tech</em> Roles.</h1>
+          <p class="guide-hero-body">Everything a doctor, nurse, or clinician needs to understand the health-tech landscape, find the right role, and make the pivot. Don't waste a year figuring it out alone. Written by someone who's done it, worked for the top companies, and helped hundreds of clinicians make the move.</p>
+          <div class="tag-row">
+            <span class="tag">HealthTech Explained</span>
+            <span class="tag">CV &amp; LinkedIn</span>
+            <span class="tag">Cover Letter Guide</span>
+            <span class="tag">Interview Prep</span> 
+            <span class="tag">Networking Guide</span>
+            <span class="tag">Roles Explained</span>
+            <span class="tag">Clinical Safety Basics</span>
+            <span class="tag">AI 101</span>
+          </div>
+        </div>
+
+        <div class="guide-buy-card">
+          <p class="guide-eyebrow" style="margin-bottom:16px;">What's inside</p>
+          <div class="guide-includes">
+            <div class="guide-include-item">120+ page comprehensive guide</div>
+            <div class="guide-include-item">CV &amp; LinkedIn rewrite templates</div>
+            <div class="guide-include-item">Health-tech role comparison cheat sheet</div>
+            <div class="guide-include-item">Clinical Safety and AI explained</div>
+            <div class="guide-include-item">Real salary data and expectations</div>
+            <div class="guide-include-item">Pivot narrative framework</div>
+            <div class="guide-include-item">Networking strategy and templates</div>
+            <div class="guide-include-item">Lifetime access &amp; free updates</div>
+          </div>
+          <a href="#guide-pricing" class="guide-buy-btn" style="margin-top:24px;">Start Your Journey →</a>
+          <p class="guide-guarantee">From £39 · The only guide you'll ever need.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Social proof stats -->
+    <div class="proof-band" style="margin-top:72px;">
+      <div class="proof-inner">
+        <div class="proof-stat">
+          <div class="num">6+</div>
+          <div class="label">Years working in health-tech</div>
+        </div>
+        <div class="proof-stat">
+          <div class="num">100K+</div>
+          <div class="label">Newsletter reads from clinicians &amp; health-tech professionals</div>
+        </div>
+        <div class="proof-stat">
+          <div class="num">100+</div>
+          <div class="label">Clinicians helped to pivot careers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What's inside -->
+    <div class="guide-contents">
+      <p class="section-label">Inside the Guide</p>
+      <h2 class="section-title">12 chapters. <em>Zero fluff.</em></h2>
+      <p class="section-body">From understanding the landscape to negotiating your first offer — everything you actually need, in the order you need it.</p>
+      <div class="guide-chapters">
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">01</span>
+          <div>
+            <h4>What Is Health-Tech?</h4>
+            <p>The landscape decoded — digital health, med-tech, clinical AI, pharma-tech, and where the real opportunities live right now.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">02</span>
+          <div>
+            <h4>Why Clinicians Have an Edge</h4>
+            <p>What you have that no MBA can replicate — and how to stop underselling it on every application.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">03</span>
+          <div>
+            <h4>The Roles Explained</h4>
+            <p>Clinical Product Manager, Medical Affairs, Clinical Safety, Health Economist, Medical Advisor — what each actually means day-to-day, and which suits your background.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">04</span>
+          <div>
+            <h4>Reading Job Specs Like a Pro</h4>
+            <p>How to decode what companies are really asking for — and whether you're genuinely a fit before you spend hours applying.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">05</span>
+          <div>
+            <h4>Your CV for Health-Tech</h4>
+            <p>Translate clinical experience into language that resonates. Includes a before/after rewrite and a ready-to-use template.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">06</span>
+          <div>
+            <h4>LinkedIn Optimisation</h4>
+            <p>Exact changes to make to your profile — headline, about section, experience — so recruiters come to you.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">07</span>
+          <div>
+            <h4>Crafting Your Pivot Narrative</h4>
+            <p>The story you tell in interviews and cover letters — how to frame the move so it reads as a strength, not a gap.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">08</span>
+          <div>
+            <h4>Where to Find the Right Roles</h4>
+            <p>Job boards, communities, LinkedIn tactics, recruiter relationships — a full sourcing strategy for health-tech specifically.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">09</span>
+          <div>
+            <h4>Networking That Actually Works</h4>
+            <p>Outreach templates, conversation frameworks, and how to build genuine relationships — without feeling like you're selling yourself.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">10</span>
+          <div>
+            <h4>Acing the Interview</h4>
+            <p>The questions they always ask, the ones that catch clinicians off guard, and exactly how to answer both. Includes a 50-question prep bank.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">11</span>
+          <div>
+            <h4>Salary &amp; Offer Negotiation</h4>
+            <p>Real salary benchmarks for clinical roles in health-tech, how to counter an offer, and what benefits to prioritise beyond the base.</p>
+          </div>
+        </div>
+        <div class="guide-chapter">
+          <span class="guide-chapter-num">12</span>
+          <div>
+            <h4>Your First 90 Days</h4>
+            <p>How to land well, build credibility fast, and avoid the mistakes that trip up talented clinicians in their first tech role.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Who it's for -->
+    <div class="guide-for">
+      <div class="guide-for-inner">
+        <p class="section-label">Who It's For</p>
+        <h2 class="section-title">Written for <em>clinicians</em> — not generic career-changers</h2>
+        <div class="guide-for-grid">
+          <div class="guide-for-card">
+            <h4>The Burnt-Out Junior Doctor</h4>
+            <p>You love medicine but the system is grinding you down. You're curious about tech but don't know where to start or whether your skills actually transfer. They do — and this shows you exactly how.</p>
+          </div>
+          <div class="guide-for-card">
+            <h4>The Mid-Career Clinician</h4>
+            <p>You have years of experience, specialist knowledge, and a growing sense that there's a bigger impact to be had. This guide helps you position that seniority as an asset, not a liability.</p>
+          </div>
+          <div class="guide-for-card">
+            <h4>The Curious Applicant</h4>
+            <p>You've seen the job ads, maybe even applied once or twice, but can't crack the process. This gives you the inside view — from someone who's sat on both sides of the hiring table.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author section -->
+    <div class="guide-author">
+      <div class="guide-author-photo">
+        <img src="images/about.jpeg" alt="Yath Prem, MD" />
+      </div>
+      <div class="guide-author-text">
+        <h3>Written by Yath Prem, MD</h3>
+        <p>I'm a GMC-registered doctor who made the pivot from NHS clinical work to leading clinical product and AI at Flo Health — one of the world's largest women's health apps, used by 70 million people. I've spent 6+ years at the intersection of medicine and technology, hired clinical talent, reviewed hundreds of applications, and coached clinicians through this exact transition. This guide is everything I wish I'd had.</p>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="guide-cta" id="guide-pricing">
+      <h2>Stop waiting. Start <em>building.</em></h2>
+      <p>The gap between where you are and where you want to be is smaller than you think — you just need the right map.</p>
+      <div class="guide-cta-tiers">
+
+        <div class="guide-cta-card">
+          <p class="guide-cta-card-label">Guide Only</p>
+          <p class="guide-cta-card-price">£39</p>
+          <p class="guide-cta-card-desc">Everything you need to make the move — at your own pace.</p>
+          <div class="guide-includes" style="margin-bottom:24px;">
+            <div class="guide-include-item">170+ page A–Z guide</div>
+            <div class="guide-include-item">CV &amp; LinkedIn rewrite templates</div>
+            <div class="guide-include-item">Health-tech role comparison cheat sheet</div>
+            <div class="guide-include-item">50-question interview prep bank</div>
+            <div class="guide-include-item">Real salary benchmarking data</div>
+            <div class="guide-include-item">Pivot narrative framework</div>
+            <div class="guide-include-item">Networking outreach templates</div>
+            <div class="guide-include-item">Instant PDF download</div>
+            <div class="guide-include-item">Lifetime access &amp; free updates</div>
+          </div>
+          <a href="#" class="guide-cta-card-btn guide-cta-card-btn--white">Get the Guide →</a>
+        </div>
+
+        <div class="guide-cta-card guide-cta-card--featured">
+          <span class="guide-cta-card-badge">Most Popular</span>
+          <p class="guide-cta-card-label">Guide + Strategy Call</p>
+          <p class="guide-cta-card-price">£149</p>
+          <p class="guide-cta-card-desc">The full guide, plus a dedicated 60-min session with Yath to map the guide directly to your background, goals, and specific questions.</p>
+          <p class="guide-cta-card-divider">Everything in Guide Only, plus:</p>
+          <div class="guide-includes" style="margin-bottom:24px;">
+            <div class="guide-include-item">60-min private 1:1 strategy call with Yath</div>
+            <div class="guide-include-item">Personalised career action plan</div>
+            <div class="guide-include-item">CV &amp; LinkedIn reviewed on the call</div>
+            <div class="guide-include-item">Role targeting tailored to your background</div>
+            <div class="guide-include-item">Full call recording sent after</div>
+            <div class="guide-include-item">Written summary of key recommendations</div>
+            <div class="guide-include-item">2 weeks of priority email access post-call</div>
+          </div>
+          <a href="mailto:yathprem@gmail.com?subject=Guide + Strategy Call" class="guide-cta-card-btn guide-cta-card-btn--teal">Book the Bundle →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 Yath Prem. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yathprem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/yathprem/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://yath.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a>
+        <a href="mailto:yathprem@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      const link = document.querySelector('.nav-links a[data-page="' + name + '"]');
+      if (link) link.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('navLinks').classList.remove('open');
+    }
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      const isOpen = nav.classList.toggle('open');
+      nav.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 8);
+    });
+  </script>
+</body>
+</html>
